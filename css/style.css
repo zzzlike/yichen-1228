@@ -1,0 +1,1828 @@
+/* ============================================================
+   YICHEN 12.28 —— Y2K / Win98 birthday site
+   ============================================================ */
+
+@font-face {
+  font-family: 'Pixel';
+  src: url('../vendor/fonts/press-start-2p-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Silk';
+  src: url('../vendor/fonts/silkscreen-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Silk';
+  src: url('../vendor/fonts/silkscreen-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hand';
+  src: url('../vendor/fonts/vt323-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --hotpink: #ff5fb2;
+  --pink: #ffb6e6;
+  --lilac: #b58cff;
+  --aqua: #7fe4ff;
+  --ink: #2a1a3e;
+  --ink-soft: #5a4570;
+  --paper: #fffafd;
+  --chrome1: #ff8fd0;
+  --chrome2: #c4a7ff;
+  --chrome3: #8fd6ff;
+  --window-shadow: 5px 5px 0 rgba(42, 26, 62, .22), 0 0 0 2px #2a1a3e, 0 0 0 4px #fff;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: 'Silk', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(120% 80% at 8% 0%, #ffe6fb 0%, rgba(255, 230, 251, 0) 62%),
+    radial-gradient(110% 75% at 92% 6%, #d6f4ff 0%, rgba(214, 244, 255, 0) 58%),
+    radial-gradient(130% 90% at 50% 104%, #e7d4ff 0%, rgba(231, 212, 255, 0) 62%),
+    linear-gradient(180deg, #ffd9f2 0%, #ecdcff 46%, #cfeaff 100%);
+  overflow: hidden;
+}
+
+/* halftone + glitter atmosphere */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: -10%;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, .85) 1.2px, transparent 1.3px);
+  background-size: 13px 13px;
+  opacity: .5;
+  mix-blend-mode: soft-light;
+}
+body::after {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, .95) 0 2px, transparent 3px),
+    radial-gradient(circle at 74% 12%, rgba(255, 255, 255, .9) 0 2px, transparent 3px),
+    radial-gradient(circle at 62% 68%, rgba(255, 255, 255, .8) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 32% 84%, rgba(255, 255, 255, .9) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 74%, rgba(255, 255, 255, .8) 0 1.5px, transparent 3px);
+  opacity: .8;
+  animation: twinkle 4.5s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: .35; transform: translateY(0); }
+  to { opacity: .95; transform: translateY(-6px); }
+}
+
+/* ---------------- scene shell ---------------- */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: max(52px, calc(env(safe-area-inset-top) + 44px)) 16px max(52px, calc(env(safe-area-inset-bottom) + 44px));
+  opacity: 0;
+  transition: opacity .35s ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.scene > .stage { margin: auto 0; }
+.scene.is-active {
+  display: flex;
+  opacity: 1;
+}
+.scene.is-leaving { opacity: 0; }
+
+.stage {
+  width: min(100%, 480px);
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+.win { width: 100%; }
+
+/* ---------------- win98 window ---------------- */
+.win {
+  position: relative;
+  background: linear-gradient(180deg, #fffaff 0%, #fdf2fb 100%);
+  border-radius: var(--radius);
+  box-shadow: var(--window-shadow);
+  overflow: hidden;
+  animation: winIn .45s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+@keyframes winIn {
+  from { transform: translateY(14px) scale(.97); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.win__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px 7px 10px;
+  background: linear-gradient(90deg, var(--chrome1) 0%, var(--chrome2) 52%, var(--chrome3) 100%);
+  border-bottom: 2px solid #2a1a3e;
+  font-family: 'Pixel', monospace;
+  font-size: 8px;
+  letter-spacing: .5px;
+  color: #2a1a3e;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .55);
+}
+.win__title { display: flex; align-items: center; gap: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.win__dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #2a1a3e inset; flex: none; }
+.win__ctrl { display: flex; gap: 4px; flex: none; }
+.win__btn {
+  width: 18px; height: 16px;
+  display: grid; place-items: center;
+  background: linear-gradient(180deg, #ffe9fb, #f3d6ff);
+  border: 1.5px solid #2a1a3e;
+  border-radius: 3px;
+  font-family: 'Pixel', monospace;
+  font-size: 7px;
+  color: #2a1a3e;
+  cursor: pointer;
+  box-shadow: 1px 1px 0 rgba(42, 26, 62, .35);
+}
+.win__btn:active { transform: translate(1px, 1px); box-shadow: none; }
+
+.win__menu {
+  display: flex;
+  gap: 12px;
+  padding: 4px 10px;
+  font-family: 'Silk', monospace;
+  font-size: 9px;
+  color: var(--ink-soft);
+  background: #f7eaff;
+  border-bottom: 1.5px solid #2a1a3e;
+}
+
+.win__body { padding: 16px 16px 18px; position: relative; }
+
+.win__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  font-family: 'Silk', monospace;
+  font-size: 8px;
+  color: var(--ink-soft);
+  background: #f7eaff;
+  border-top: 1.5px solid #2a1a3e;
+}
+.win__status .cell {
+  border: 1px solid rgba(42, 26, 62, .35);
+  border-radius: 3px;
+  padding: 1px 6px;
+  background: #fff;
+}
+
+/* ---------------- type ---------------- */
+.kicker {
+  font-family: 'Silk', monospace;
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.pixel {
+  font-family: 'Pixel', monospace;
+  line-height: 1.7;
+}
+.hand { font-family: 'Hand', 'Silk', monospace; }
+
+h1.title {
+  margin: 8px 0 2px;
+  font-family: 'Pixel', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: clamp(26px, 9.4vw, 40px);
+  line-height: 1.3;
+  letter-spacing: .06em;
+  color: #fff;
+  -webkit-text-stroke: 2px #2a1a3e;
+  paint-order: stroke fill;
+  text-shadow:
+    3px 3px 0 #ff5fb2,
+    6px 6px 0 rgba(42, 26, 62, .18);
+  filter: drop-shadow(0 0 14px rgba(255, 95, 178, .35));
+}
+
+.lede {
+  margin: 10px 0 0;
+  font-family: 'Silk', 'PingFang SC', monospace;
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+  letter-spacing: .04em;
+}
+
+.error-line {
+  margin-top: 12px;
+  padding: 7px 9px;
+  border: 1.5px dashed rgba(42, 26, 62, .4);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .6);
+  font-family: 'Silk', monospace;
+  font-size: 8.5px;
+  line-height: 1.8;
+  color: #7a4fa8;
+}
+
+/* "it is ( photo )" opener */
+.it-is {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin: 2px 0 0;
+  font-family: 'Hand', 'Silk', serif;
+  font-weight: 700;
+  font-size: clamp(24px, 8.4vw, 34px);
+  color: #e8352f;
+  text-shadow: 2px 2px 0 rgba(42, 26, 62, .16), -1px -1px 0 #fff;
+  letter-spacing: -.01em;
+}
+.it-is .paren { color: #e8352f; }
+.it-is .slot {
+  width: clamp(40px, 11vw, 52px);
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  background:
+    linear-gradient(160deg, #ffe7fa 0%, #d9c7ff 45%, #a8e6ff 100%);
+  box-shadow: inset 0 0 0 2px #fff, 0 3px 0 rgba(42, 26, 62, .22);
+  display: grid;
+  place-items: center;
+  font-family: 'Pixel', monospace;
+  font-size: 7px;
+  color: #7a4fa8;
+  overflow: hidden;
+  position: relative;
+}
+.it-is .slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .85) 46%, transparent 60%);
+  transform: translateX(-120%);
+  animation: sheen 3.4s ease-in-out infinite;
+}
+@keyframes sheen { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+
+/* ---------------- buttons ---------------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 2px solid #2a1a3e;
+  border-radius: 999px;
+  font-family: 'Silk', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #2a1a3e;
+  background: linear-gradient(180deg, #ffd3f0 0%, #ff8fd0 55%, #ff6cbb 100%);
+  box-shadow: 0 4px 0 #2a1a3e, 0 8px 18px rgba(255, 95, 178, .35), inset 0 1px 0 #fff;
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .08s ease;
+  user-select: none;
+}
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #2a1a3e, inset 0 1px 0 #fff;
+}
+.btn--ghost {
+  background: linear-gradient(180deg, #fff 0%, #f0e4ff 100%);
+  box-shadow: 0 3px 0 #2a1a3e, inset 0 1px 0 #fff;
+  font-size: 10px;
+  min-height: 38px;
+  padding: 0 14px;
+}
+.btn--aqua { background: linear-gradient(180deg, #d9f8ff 0%, #7fe4ff 55%, #4fd0f0 100%); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 16px; }
+
+/* ---------------- stickers ---------------- */
+.sticker {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 6px 10px rgba(42, 26, 62, .22));
+  animation: bob 5s ease-in-out infinite;
+}
+.sticker.s1 { top: 13%; left: -20px; width: 60px; animation-delay: -.4s; }
+.sticker.s2 { top: 24%; right: -20px; width: 54px; animation-delay: -1.6s; }
+.sticker.s3 { bottom: 16%; left: -22px; width: 58px; animation-delay: -2.6s; }
+.sticker.s4 { bottom: -16px; right: 6%; width: 62px; animation-delay: -3.4s; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-9px) rotate(4deg); }
+}
+
+/* floating outside window */
+.float-stickers { position: absolute; inset: -40px; pointer-events: none; z-index: 1; }
+.float-stickers svg { position: absolute; filter: drop-shadow(0 8px 14px rgba(42, 26, 62, .18)); }
+
+/* ---------------- camera panel ---------------- */
+.cam-panel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(45deg, #2a1a3e 0 8px, #3b2752 8px 16px);
+  border: 2px solid #2a1a3e;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .8), 0 4px 0 rgba(42, 26, 62, .22);
+  isolation: isolate;
+}
+.cam-panel video,
+.cam-panel canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+.cam-panel canvas { transform: none; pointer-events: none; }
+.cam-panel .cam-off {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+  font-family: 'Silk', monospace;
+  font-size: 10px;
+  line-height: 1.9;
+  color: #ffd9f2;
+  background: repeating-linear-gradient(45deg, rgba(42, 26, 62, .55) 0 8px, rgba(59, 39, 82, .55) 8px 16px);
+}
+.cam-panel.is-live .cam-off { display: none; }
+
+.cam-tag {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(42, 26, 62, .72);
+  color: #fff;
+  font-family: 'Silk', monospace;
+  font-size: 8px;
+  letter-spacing: .12em;
+  backdrop-filter: blur(4px);
+}
+.cam-tag.tl { top: 8px; left: 8px; }
+.cam-tag.tr { top: 8px; right: 8px; }
+.cam-tag .rec {
+  width: 7px; height: 7px; border-radius: 50%; background: #ff5470;
+  box-shadow: 0 0 8px #ff5470;
+  animation: rec 1.4s steps(2, end) infinite;
+}
+@keyframes rec { 50% { opacity: .15; } }
+
+.cam-corner {
+  position: absolute;
+  width: 22px; height: 22px;
+  border: 2.5px solid #fff;
+  z-index: 4;
+  opacity: .9;
+  filter: drop-shadow(0 0 4px rgba(42, 26, 62, .5));
+}
+.cam-corner.a { top: 12px; left: 12px; border-right: 0; border-bottom: 0; border-radius: 6px 0 0 0; }
+.cam-corner.b { top: 12px; right: 12px; border-left: 0; border-bottom: 0; border-radius: 0 6px 0 0; }
+.cam-corner.c { bottom: 12px; left: 12px; border-right: 0; border-top: 0; border-radius: 0 0 0 6px; }
+.cam-corner.d { bottom: 12px; right: 12px; border-left: 0; border-top: 0; border-radius: 0 0 6px 0; }
+
+/* gesture hint pill */
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1.5px solid rgba(42, 26, 62, .5);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .78);
+  font-family: 'Silk', 'PingFang SC', monospace;
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgba(42, 26, 62, .18);
+}
+.hint b { color: var(--hotpink); }
+.hint .glyph { font-size: 15px; flex: none; }
+.hint.is-good { border-color: #2fbf7a; background: rgba(226, 255, 240, .9); }
+.hint.is-good b { color: #1f9c60; }
+
+/* progress meter */
+.meter {
+  height: 8px;
+  border: 1.5px solid #2a1a3e;
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+}
+.meter > i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff8fd0, #b58cff, #7fe4ff);
+  transition: width .08s linear;
+}
+
+/* ---------------- cake ---------------- */
+.cake-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 46px 0 2px;
+}
+.cake {
+  position: relative;
+  width: 190px;
+  height: 150px;
+}
+.cake .plate {
+  position: absolute;
+  left: 50%; bottom: 0; transform: translateX(-50%);
+  width: 210px; height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #e6d3ff);
+  box-shadow: 0 8px 12px rgba(42, 26, 62, .18), inset 0 0 0 2px #fff;
+}
+.cake .tier {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  border: 2px solid #2a1a3e;
+  border-radius: 10px;
+}
+.cake .tier-1 {
+  bottom: 14px; width: 186px; height: 66px;
+  background: linear-gradient(180deg, #ffd0ee 0%, #ffa9dc 60%, #ff8fd0 100%);
+  box-shadow: inset 0 -8px 0 rgba(255, 255, 255, .35), inset 0 8px 0 rgba(255, 255, 255, .5);
+}
+.cake .tier-2 {
+  bottom: 76px; width: 132px; height: 52px;
+  background: linear-gradient(180deg, #fff2fb 0%, #ffd6f0 100%);
+  box-shadow: inset 0 -6px 0 rgba(255, 95, 178, .18), inset 0 6px 0 rgba(255, 255, 255, .7);
+}
+.cake .drip {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 190px; height: 16px; bottom: 58px;
+  background: radial-gradient(circle at 12px 0, #fff 0 10px, transparent 11px) repeat-x;
+  background-size: 24px 16px;
+  filter: drop-shadow(0 2px 0 rgba(255, 255, 255, .8));
+}
+.cake .berry {
+  position: absolute;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8fa8, #e8355f 70%);
+  border: 1.5px solid #2a1a3e;
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, .12);
+}
+.cake .candle {
+  position: absolute;
+  bottom: 126px;
+  width: 9px; height: 34px;
+  border-radius: 3px;
+  border: 1.5px solid #2a1a3e;
+  background: repeating-linear-gradient(180deg, #fff 0 6px, #ff9fd6 6px 12px);
+}
+.cake .flame {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  top: -22px;
+  width: 14px; height: 22px;
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 72%, #fff8c9 0 22%, #ffce4a 45%, #ff8a3d 72%, rgba(255, 90, 40, .15) 100%);
+  box-shadow: 0 0 16px 5px rgba(255, 176, 74, .55), 0 0 34px 12px rgba(255, 120, 60, .28);
+  transform-origin: 50% 100%;
+  animation: flicker 1.15s ease-in-out infinite alternate;
+  transition: opacity .45s ease, transform .45s ease;
+}
+@keyframes flicker {
+  0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+  40% { transform: translateX(-52%) scale(1.06, .95) rotate(2deg); }
+  100% { transform: translateX(-48%) scale(.94, 1.08) rotate(-1deg); }
+}
+.cake.is-blown .flame { opacity: 0; transform: translateX(-50%) scale(.2); }
+.cake.is-blown .candle::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: -16px;
+  width: 10px; height: 10px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(90, 70, 110, .35);
+  animation: smoke 2.2s ease-out infinite;
+}
+@keyframes smoke {
+  from { opacity: .55; transform: translate(-50%, 0) scale(.7); }
+  to { opacity: 0; transform: translate(-50%, -34px) scale(1.8); }
+}
+
+.wish-text {
+  margin: 12px 0 0;
+  text-align: center;
+  font-family: 'Silk', 'PingFang SC', monospace;
+  font-size: 12px;
+  line-height: 2;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .7s ease .35s, transform .7s ease .35s;
+}
+.wish-text.show { opacity: 1; transform: none; }
+
+/* ---------------- gift ---------------- */
+.gift-stage {
+  display: grid;
+  place-items: center;
+  padding: 10px 0 4px;
+  perspective: 700px;
+}
+.gift {
+  position: relative;
+  width: 168px;
+  height: 150px;
+  cursor: pointer;
+}
+.gift .body {
+  position: absolute;
+  left: 50%; bottom: 0; transform: translateX(-50%);
+  width: 150px; height: 108px;
+  border-radius: 8px;
+  border: 2px solid #2a1a3e;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, 0) 46%),
+    conic-gradient(from 210deg, #ffd6f0, #c9b4ff, #9fe6ff, #ffd6f0);
+  box-shadow: inset 0 -10px 0 rgba(42, 26, 62, .08), inset 0 10px 0 rgba(255, 255, 255, .55);
+  overflow: hidden;
+}
+.gift .body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, .9) 48%, transparent 62%);
+  transform: translateX(-130%);
+  animation: sheen 3.8s ease-in-out infinite;
+}
+.gift .vribbon {
+  position: absolute;
+  left: 50%; bottom: 0; transform: translateX(-50%);
+  width: 30px; height: 108px;
+  background: linear-gradient(90deg, #ff6cbb, #ffb6e6 45%, #ff6cbb);
+  border-left: 2px solid #2a1a3e;
+  border-right: 2px solid #2a1a3e;
+  z-index: 2;
+}
+.gift .lid {
+  position: absolute;
+  left: 50%; bottom: 96px;
+  transform: translateX(-50%);
+  width: 166px; height: 46px;
+  border-radius: 8px;
+  border: 2px solid #2a1a3e;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 60%),
+    conic-gradient(from 40deg, #ffd6f0, #c9b4ff, #9fe6ff, #ffd6f0);
+  box-shadow: inset 0 8px 0 rgba(255, 255, 255, .6);
+  transform-origin: 20% 100%;
+  transition: transform .85s cubic-bezier(.3, 1.5, .5, 1), opacity .6s ease;
+  z-index: 3;
+}
+.gift .bow {
+  position: absolute;
+  left: 50%; bottom: 134px;
+  transform: translateX(-50%);
+  width: 62px; height: 30px;
+  z-index: 4;
+  transition: transform .8s cubic-bezier(.3, 1.5, .5, 1), opacity .5s ease;
+}
+.gift.is-open .lid { transform: translateX(-50%) translateY(-120px) rotate(-24deg); opacity: 0; }
+.gift.is-open .bow { transform: translateX(-50%) translateY(-150px) rotate(30deg); opacity: 0; }
+.gift.is-open .body::after { animation: none; }
+
+.gift-reveal {
+  display: none;
+  margin-top: 6px;
+}
+.gift-reveal.show { display: block; animation: winIn .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+
+/* ---------------- polaroid / memory ---------------- */
+.stack { position: relative; display: grid; place-items: center; padding: 6px 0 2px; min-height: 300px; }
+.polaroid {
+  position: relative;
+  width: min(76%, 270px);
+  padding: 12px 12px 54px;
+  background: linear-gradient(180deg, #fff, #fdf6ff);
+  border-radius: 4px;
+  box-shadow: 0 10px 22px rgba(42, 26, 62, .26), 0 2px 0 rgba(42, 26, 62, .12);
+  transform: rotate(-2.2deg);
+  transition: transform .5s ease, opacity .4s ease;
+}
+.polaroid::before,
+.polaroid::after {
+  content: '';
+  position: absolute;
+  width: 54px; height: 18px;
+  background: repeating-linear-gradient(45deg, rgba(255, 214, 240, .95) 0 5px, rgba(255, 255, 255, .95) 5px 10px);
+  box-shadow: 0 1px 2px rgba(42, 26, 62, .2);
+  opacity: .95;
+}
+.polaroid::before { top: -9px; left: 14px; transform: rotate(-6deg); }
+.polaroid::after { top: -9px; right: 14px; transform: rotate(7deg); }
+
+.polaroid .photo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  overflow: hidden;
+  background:
+    linear-gradient(150deg, #ffe9fa 0%, #d9c7ff 48%, #a8e6ff 100%);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(42, 26, 62, .18);
+}
+.polaroid .photo .ph-label {
+  font-family: 'Pixel', monospace;
+  font-size: 9px;
+  color: rgba(42, 26, 62, .55);
+  letter-spacing: .1em;
+  text-align: center;
+  padding: 8px;
+  line-height: 2;
+}
+.polaroid .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.polaroid .cap {
+  position: absolute;
+  left: 16px; right: 16px; bottom: 14px;
+  font-family: 'Hand', 'Silk', monospace;
+  font-size: 17px;
+  line-height: 1.4;
+  color: #4a3563;
+  text-align: center;
+  letter-spacing: .02em;
+}
+.polaroid.slide-next { animation: slideNext .42s ease both; }
+.polaroid.slide-prev { animation: slidePrev .42s ease both; }
+@keyframes slideNext {
+  from { transform: translateX(46px) rotate(4deg); opacity: .2; }
+  to { transform: rotate(-2.2deg); opacity: 1; }
+}
+@keyframes slidePrev {
+  from { transform: translateX(-46px) rotate(-6deg); opacity: .2; }
+  to { transform: rotate(-2.2deg); opacity: 1; }
+}
+
+.mem-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  font-family: 'Silk', monospace;
+  font-size: 9px;
+  color: var(--ink-soft);
+  letter-spacing: .1em;
+}
+.mem-bar .page { font-family: 'Pixel', monospace; font-size: 9px; color: var(--hotpink); }
+
+/* ---------------- photo scene ---------------- */
+.shoot-stage { position: relative; }
+.shot-card {
+  display: none;
+  padding: 10px 10px 44px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 12px 26px rgba(42, 26, 62, .3);
+  transform: rotate(1.6deg);
+  position: relative;
+}
+.shot-card.show { display: block; animation: winIn .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.shot-card img { width: 100%; display: block; border-radius: 2px; }
+.shot-card .cap {
+  position: absolute; left: 0; right: 0; bottom: 12px;
+  text-align: center;
+  font-family: 'Hand', monospace;
+  font-size: 18px;
+  color: #4a3563;
+}
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  z-index: 6;
+  font-family: 'Pixel', monospace;
+  font-size: 84px;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(255, 95, 178, .9), 4px 4px 0 rgba(42, 26, 62, .45);
+  background: rgba(42, 26, 62, .18);
+}
+.countdown.show { display: grid; }
+.flash {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 99;
+}
+.flash.fire { animation: flash .55s ease-out; }
+@keyframes flash {
+  0% { opacity: 0; }
+  8% { opacity: .96; }
+  100% { opacity: 0; }
+}
+
+/* ---------------- letter ---------------- */
+.envelope {
+  position: relative;
+  width: min(88%, 300px);
+  aspect-ratio: 3 / 2;
+  margin: 6px auto 0;
+  cursor: pointer;
+}
+.envelope .back {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, #fff6fd, #ffd9ef 60%, #e8d6ff);
+  border: 2px solid #2a1a3e;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(42, 26, 62, .22), inset 0 0 0 3px rgba(255, 255, 255, .7);
+}
+.envelope .letter-paper {
+  position: absolute;
+  left: 6%; right: 6%;
+  bottom: 10px;
+  height: 88%;
+  background: repeating-linear-gradient(180deg, #fffdf8 0 22px, #f0e6ff 22px 23px);
+  border: 1.5px solid rgba(42, 26, 62, .45);
+  border-radius: 4px;
+  transform: translateY(6%) scale(.94);
+  transition: transform .8s cubic-bezier(.3, 1.4, .5, 1), height .8s ease;
+  overflow: hidden;
+  z-index: 1;
+}
+.envelope .flap {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 62%;
+  background: linear-gradient(160deg, #ffe9f9, #ffc2e6);
+  border: 2px solid #2a1a3e;
+  border-bottom: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transition: transform .8s cubic-bezier(.4, 1.3, .5, 1);
+  z-index: 3;
+  box-shadow: 0 3px 8px rgba(42, 26, 62, .16);
+}
+.envelope .wax {
+  position: absolute;
+  left: 50%; top: 46%;
+  width: 40px; height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ff9ec8, #d43f7c 62%, #a3235a);
+  border: 2px solid #7d1a42;
+  box-shadow: 0 3px 6px rgba(42, 26, 62, .35), inset 0 2px 3px rgba(255, 255, 255, .5);
+  display: grid; place-items: center;
+  font-family: 'Pixel', monospace;
+  font-size: 8px;
+  color: #ffe3f0;
+  z-index: 4;
+  transition: transform .5s ease, opacity .5s ease;
+}
+.envelope.is-open .flap { transform: rotateX(178deg); }
+.envelope.is-open .wax { transform: translate(-50%, -50%) scale(.4); opacity: 0; }
+.envelope.is-open .letter-paper {
+  transform: translateY(-46%) scale(1);
+  height: 150%;
+  z-index: 5;
+  box-shadow: 0 12px 26px rgba(42, 26, 62, .28);
+}
+
+.letter-read {
+  display: none;
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: #fffdf8;
+  border: 1.5px solid rgba(42, 26, 62, .35);
+  border-radius: 8px;
+  box-shadow: 0 4px 0 rgba(42, 26, 62, .12);
+  font-family: 'Hand', 'Silk', 'PingFang SC', monospace;
+  font-size: 17px;
+  line-height: 1.85;
+  color: #40305a;
+}
+.letter-read.show { display: block; }
+.letter-read .line { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
+.letter-read .line.on { opacity: 1; transform: none; }
+
+/* ---------------- misc ---------------- */
+.dots {
+  position: fixed;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  z-index: 40;
+}
+.dots i {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(42, 26, 62, .22);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7);
+  transition: all .25s ease;
+}
+.dots i.on { background: var(--hotpink); width: 20px; border-radius: 999px; }
+
+.topbar {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: 0; right: 0;
+  z-index: 41;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  pointer-events: none;
+}
+.topbar > * { pointer-events: auto; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1.5px solid #2a1a3e;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .82);
+  font-family: 'Silk', monospace;
+  font-size: 8.5px;
+  letter-spacing: .1em;
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgba(42, 26, 62, .2);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.chip.is-on { background: linear-gradient(180deg, #fff, #ffd3f0); }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 58px;
+  transform: translate(-50%, 12px);
+  z-index: 60;
+  padding: 9px 14px;
+  border: 1.5px solid #2a1a3e;
+  border-radius: 999px;
+  background: rgba(42, 26, 62, .88);
+  color: #fff;
+  font-family: 'Silk', 'PingFang SC', monospace;
+  font-size: 10px;
+  letter-spacing: .04em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  white-space: nowrap;
+  max-width: 90vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  overflow: hidden;
+}
+.confetti i {
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh) rotate(0); opacity: 1; }
+  to { transform: translateY(108vh) rotate(520deg); opacity: .9; }
+}
+
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 760px) {
+  .scene { padding: 28px; }
+  .stage { width: min(100%, 520px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ============================================================
+   v2 · 华丽升级（Y2K 满配）
+   ============================================================ */
+
+/* ---------- 背景三层：极光 + 星屑 + 扫描网格 ---------- */
+.bg-aurora,
+.bg-stars,
+.bg-grid {
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+}
+.bg-aurora {
+  background:
+    conic-gradient(from 200deg at 30% 30%, #ffb6e6 0deg, #c4a7ff 70deg, #9fe6ff 140deg, #ffe6fb 210deg, #b58cff 280deg, #ffb6e6 360deg);
+  filter: blur(90px) saturate(1.3);
+  opacity: .55;
+  animation: auroraSpin 26s linear infinite;
+}
+@keyframes auroraSpin {
+  from { transform: rotate(0deg) scale(1.1); }
+  to { transform: rotate(360deg) scale(1.1); }
+}
+.bg-stars {
+  background-image:
+    radial-gradient(circle, #fff 0 1.5px, transparent 1.8px),
+    radial-gradient(circle, #fff 0 1px, transparent 1.4px),
+    radial-gradient(circle, #ffe9fb 0 1.2px, transparent 1.6px);
+  background-size: 190px 190px, 130px 130px, 90px 90px;
+  background-position: 20px 30px, 70px 90px, 10px 60px;
+  opacity: .75;
+  animation: starDrift 40s linear infinite;
+}
+@keyframes starDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-190px, 190px, 0); }
+}
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .16) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(80% 60% at 50% 40%, #000 0%, transparent 78%);
+  opacity: .5;
+}
+
+/* ---------- 场景进出场：缩放 + 模糊 ---------- */
+.scene.is-active .stage {
+  animation: stageIn .55s cubic-bezier(.16, 1.2, .3, 1) both;
+}
+@keyframes stageIn {
+  from { transform: translateY(18px) scale(.96); filter: blur(6px); opacity: 0; }
+  to { transform: none; filter: none; opacity: 1; }
+}
+
+/* ---------- 窗口：加玻璃反光 + 四角铆钉 ---------- */
+.win {
+  border: 2px solid #2a1a3e;
+  box-shadow:
+    6px 6px 0 rgba(42, 26, 62, .26),
+    0 0 0 1px #fff,
+    0 0 28px rgba(181, 140, 255, .45),
+    inset 0 1px 0 #fff;
+}
+.win::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, 0) 22%);
+  mix-blend-mode: screen;
+  opacity: .45;
+  z-index: 5;
+}
+.win::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 9px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 0 0, #fff 0 2.5px, transparent 3px),
+    radial-gradient(circle at 100% 0, #fff 0 2.5px, transparent 3px),
+    radial-gradient(circle at 0 100%, #fff 0 2.5px, transparent 3px),
+    radial-gradient(circle at 100% 100%, #fff 0 2.5px, transparent 3px);
+  background-repeat: no-repeat;
+  opacity: .85;
+  z-index: 5;
+}
+.win__bar {
+  font-size: 8.5px;
+  letter-spacing: .08em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -3px 0 rgba(42, 26, 62, .12);
+}
+
+/* ---------- 标题：镭射金属字 ---------- */
+h1.title {
+  color: #ff3f9c;
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-stroke: 3px #ffffff;
+  paint-order: stroke fill;
+  text-shadow:
+    0 3px 0 #2a1a3e,
+    0 6px 16px rgba(255, 95, 178, .45);
+  filter: drop-shadow(0 0 18px rgba(255, 95, 178, .35));
+  letter-spacing: .08em;
+}
+
+/* ---------- 主按钮：星芒 + 高光扫过 ---------- */
+.btn--hero {
+  min-height: 54px;
+  padding: 0 26px;
+  font-size: 13px;
+  letter-spacing: .16em;
+  background: linear-gradient(180deg, #ffe9fb 0%, #ff8fd0 42%, #ff4fa8 78%, #d43f9c 100%);
+  box-shadow:
+    0 5px 0 #2a1a3e,
+    0 12px 26px rgba(255, 95, 178, .55),
+    inset 0 2px 0 #fff,
+    inset 0 -6px 14px rgba(140, 20, 90, .25);
+  animation: btnPulse 2.6s ease-in-out infinite;
+  overflow: hidden;
+}
+@keyframes btnPulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+.btn--hero::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -60%;
+  width: 40%;
+  height: 180%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .9), transparent);
+  transform: rotate(18deg);
+  animation: btnSheen 3.2s ease-in-out infinite;
+}
+@keyframes btnSheen {
+  0%, 55% { left: -60%; }
+  100% { left: 130%; }
+}
+.btn__star { font-size: 14px; filter: drop-shadow(0 0 4px #fff); }
+.btn:not(.btn--ghost):not(.btn--aqua):not(.btn--hero) {
+  background: linear-gradient(180deg, #ffe9fb 0%, #ff8fd0 48%, #ff5fb2 100%);
+  box-shadow: 0 4px 0 #2a1a3e, 0 8px 20px rgba(255, 95, 178, .4), inset 0 1px 0 #fff;
+}
+
+/* ---------- 跑马灯 ---------- */
+.marquee {
+  margin: 12px -16px -4px;
+  padding: 5px 0;
+  overflow: hidden;
+  border-top: 1.5px dashed rgba(42, 26, 62, .35);
+  border-bottom: 1.5px dashed rgba(42, 26, 62, .35);
+  background: linear-gradient(90deg, rgba(255, 214, 240, .9), rgba(214, 232, 255, .9), rgba(255, 214, 240, .9));
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee__track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: marquee 18s linear infinite;
+  font-family: 'Silk', monospace;
+  font-size: 8px;
+  letter-spacing: .18em;
+  color: #7a4fa8;
+  white-space: nowrap;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.tiny-note {
+  margin: 10px 0 0;
+  text-align: center;
+  font-family: 'Silk', monospace;
+  font-size: 7.5px;
+  letter-spacing: .16em;
+  color: rgba(90, 69, 112, .75);
+  text-transform: uppercase;
+}
+
+/* ---------- 100% LOVE 徽章 ---------- */
+.badge-love {
+  position: absolute;
+  right: -18px;
+  top: 71%;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: 'Pixel', monospace;
+  font-size: 7px;
+  line-height: 1.5;
+  color: #fff;
+  background: radial-gradient(circle at 34% 30%, #ff9ec8, #ff5fb2 55%, #c9308a);
+  border: 2px solid #2a1a3e;
+  box-shadow: 0 4px 0 rgba(42, 26, 62, .3), inset 0 2px 0 rgba(255, 255, 255, .7), 0 0 18px rgba(255, 95, 178, .6);
+  transform: rotate(9deg);
+  animation: bob 4.2s ease-in-out infinite;
+  z-index: 4;
+}
+
+/* ---------- 更多贴纸位置 ---------- */
+.sticker.s5 { top: 42%; right: -24px; width: 46px; animation-delay: -1.1s; }
+.sticker.s6 { bottom: 26%; left: -16px; width: 42px; animation-delay: -2.9s; }
+
+/* ---------- 卡片：内发光 + 轻微浮动 ---------- */
+.polaroid {
+  box-shadow:
+    0 14px 30px rgba(42, 26, 62, .3),
+    0 0 0 1px rgba(255, 255, 255, .9) inset,
+    0 0 24px rgba(181, 140, 255, .35);
+}
+.polaroid .photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, .55) 0%, transparent 34%),
+    radial-gradient(circle at 82% 14%, rgba(255, 255, 255, .75), transparent 34%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.polaroid::marker { content: none; }
+
+/* ---------- 蛋糕：糖针 + 光晕 ---------- */
+.cake-wrap::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 210px;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 95, 178, .45), transparent 70%);
+  filter: blur(10px);
+  z-index: -1;
+}
+.cake .tier-1::after {
+  content: '';
+  position: absolute;
+  inset: 8px 10px auto 10px;
+  height: 26px;
+  background-image:
+    radial-gradient(circle, #7fe4ff 0 2px, transparent 2.4px),
+    radial-gradient(circle, #ffe066 0 2px, transparent 2.4px),
+    radial-gradient(circle, #b58cff 0 2px, transparent 2.4px);
+  background-size: 22px 22px, 30px 30px, 26px 26px;
+  background-position: 0 0, 8px 6px, 14px 2px;
+  opacity: .9;
+  border-radius: 6px;
+}
+
+/* ---------- 信封上的照片 ---------- */
+.env-photo {
+  position: absolute;
+  left: 5%;
+  bottom: 7%;
+  width: 36%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 5px solid #fff;
+  border-radius: 3px;
+  transform: rotate(-7deg);
+  box-shadow: 0 8px 16px rgba(42, 26, 62, .38), 0 0 0 1px rgba(42, 26, 62, .25);
+  z-index: 2;
+  animation: photoPop .6s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+@keyframes photoPop {
+  from { transform: rotate(-20deg) scale(.4); opacity: 0; }
+  to { transform: rotate(-7deg) scale(1); opacity: 1; }
+}
+.env-photo::after { content: none; }
+
+/* ---------- 取景器 HUD 加料 ---------- */
+#photoCam::after {
+  content: 'ISO 400  f/2.8  1/60  ▮▮▮▯  REC';
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 4;
+  font-family: 'Silk', monospace;
+  font-size: 7px;
+  letter-spacing: .14em;
+  color: rgba(255, 255, 255, .9);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+  pointer-events: none;
+}
+
+/* ---------- 状态栏加一点像素纹理 ---------- */
+.win__status {
+  background-image: radial-gradient(circle, rgba(42, 26, 62, .18) 1px, transparent 1.2px);
+  background-size: 6px 6px;
+}
+
+/* ---------- 小屏收敛 ---------- */
+@media (max-width: 360px) {
+  .badge-love { width: 46px; height: 46px; font-size: 6px; }
+  .sticker.s5, .sticker.s6 { display: none; }
+}
+
+/* ---------- v2.1 内容区柔和渐变 ---------- */
+.win__body {
+  background:
+    radial-gradient(130% 70% at 0% 0%, rgba(255, 236, 250, .85), transparent 62%),
+    radial-gradient(110% 80% at 100% 100%, rgba(226, 242, 255, .75), transparent 66%),
+    linear-gradient(180deg, #fffaff 0%, #fdf4ff 100%);
+}
+
+/* ---------- v2.2 真照片适配（竖版） ---------- */
+.polaroid .photo { aspect-ratio: 3 / 4; }
+.polaroid .photo img { object-position: center 32%; }
+.polaroid .photo .ph-label { white-space: pre-line; }
+
+/* ============================================================
+   v3 · 封面人物 + 手势彩蛋
+   ============================================================ */
+
+.cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 6px 0 2px;
+  isolation: isolate;
+}
+.cover__img {
+  width: min(72%, 300px);
+  height: auto;
+  display: block;
+  /* 用多层白色阴影给透明 PNG 描一圈贴纸白边 */
+  filter:
+    drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff)
+    drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)
+    drop-shadow(0 14px 22px rgba(42, 26, 62, .35));
+  animation: coverFloat 5.5s ease-in-out infinite;
+}
+@keyframes coverFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+.cover__tag {
+  position: absolute;
+  right: 6%;
+  top: 6%;
+  padding: 4px 9px;
+  border: 2px solid #2a1a3e;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff, #ffd3f0);
+  font-family: 'Pixel', monospace;
+  font-size: 8px;
+  color: #2a1a3e;
+  transform: rotate(9deg);
+  box-shadow: 0 3px 0 rgba(42, 26, 62, .3);
+  z-index: 2;
+}
+
+/* 爱心 / 气球 特效层 */
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+  overflow: hidden;
+}
+.fx-layer i {
+  position: absolute;
+  bottom: 18%;
+  font-style: normal;
+  animation: heartUp 2.4s cubic-bezier(.2, .8, .3, 1) forwards;
+  filter: drop-shadow(0 2px 6px rgba(255, 95, 178, .55));
+}
+@keyframes heartUp {
+  0% { transform: translate(0, 0) scale(.4); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--dx, 0), -58vh) scale(1.25); opacity: 0; }
+}
+.balloon {
+  position: absolute;
+  bottom: -12vh;
+  width: 34px;
+  height: 42px;
+  border-radius: 50% 50% 48% 48% / 58% 58% 42% 42%;
+  background:
+    radial-gradient(circle at 34% 28%, #fff 0 5%, transparent 6%),
+    linear-gradient(160deg, hsl(var(--hue) 100% 88%), hsl(var(--hue) 92% 66%));
+  box-shadow: inset -4px -6px 10px rgba(160, 20, 100, .25), 0 6px 14px rgba(42, 26, 62, .18);
+  animation: balloonUp 4.2s cubic-bezier(.3, .7, .4, 1) forwards;
+  border: 1.5px solid rgba(42, 26, 62, .55);
+}
+.balloon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1.5px;
+  height: 26px;
+  background: rgba(42, 26, 62, .45);
+  transform: translateX(-50%);
+}
+@keyframes balloonUp {
+  0% { transform: translateY(0) scale(.7) rotate(-4deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translateY(-92vh) scale(1.05) rotate(6deg); opacity: .9; }
+}
+
+/* i love you / happy birthday 大字 */
+.love-caption {
+  position: fixed;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, 0) scale(.8);
+  z-index: 75;
+  font-family: 'Hand', 'Silk', cursive;
+  font-size: clamp(30px, 12vw, 54px);
+  color: #ff4fa8;
+  -webkit-text-stroke: 2.5px #fff;
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 rgba(42, 26, 62, .25), 0 0 26px rgba(255, 95, 178, .65);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, transform .5s cubic-bezier(.2, 1.6, .4, 1);
+  white-space: nowrap;
+}
+.love-caption.show {
+  opacity: 1;
+  transform: translate(-50%, -10px) scale(1);
+}
+
+/* 封面右下角的小取景窗 */
+.cam-panel.mini {
+  position: fixed;
+  right: 10px;
+  bottom: 78px;
+  width: 92px;
+  aspect-ratio: 3 / 4;
+  z-index: 72;
+  opacity: .88;
+  border-radius: 10px;
+}
+.cam-panel.mini .cam-tag { font-size: 6px; padding: 2px 5px; }
+
+/* ============================================================
+   v4 · 拍照贴纸 + 信封照片修复
+   ============================================================ */
+
+/* 取景框里的人物辅助线 + 贴纸预览 */
+.face-guide {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 58%;
+  aspect-ratio: 3 / 4;
+  transform: translate(-50%, -50%);
+  border: 2px dashed rgba(255, 255, 255, .85);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(42, 26, 62, .25) inset;
+  z-index: 3;
+  pointer-events: none;
+  animation: guidePulse 2.6s ease-in-out infinite;
+}
+@keyframes guidePulse {
+  0%, 100% { opacity: .5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: .95; transform: translate(-50%, -50%) scale(1.02); }
+}
+
+.prop-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.prop {
+  position: absolute;
+  filter: drop-shadow(0 4px 8px rgba(42, 26, 62, .35));
+}
+.prop--hat {
+  left: 50%;
+  top: 6%;
+  width: 34%;
+  transform: translateX(-50%) rotate(-6deg);
+}
+.prop--cake {
+  left: 4%;
+  bottom: 6%;
+  width: 30%;
+  transform: rotate(5deg);
+}
+
+/* 信封上的照片：放到最上层，保证看得见 */
+.env-photo {
+  z-index: 6;
+  border-width: 6px;
+  box-shadow: 0 10px 20px rgba(42, 26, 62, .45), 0 0 0 1px rgba(42, 26, 62, .3);
+}
+.env-photo-hint {
+  position: absolute;
+  left: 5%;
+  bottom: 7%;
+  width: 36%;
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 6px;
+  border: 2px dashed rgba(42, 26, 62, .45);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .45);
+  font-family: 'Silk', 'PingFang SC', monospace;
+  font-size: 8px;
+  line-height: 1.7;
+  color: rgba(90, 69, 112, .9);
+  z-index: 6;
+  transform: rotate(-4deg);
+}
+.env-photo-hint[hidden] { display: none !important; }
+
+/* 长句子（自我介绍）用略小的字号 */
+.love-caption.small {
+  font-size: clamp(20px, 7.4vw, 34px);
+  letter-spacing: .01em;
+}
+
+/* ============================================================
+   v5 · 信封照片（容器版，稳）+ 人物小贴纸
+   ============================================================ */
+
+/* 信封照片：改成容器 + img，避免 img 自身定位/动画导致的不可见 */
+.env-photo {
+  position: absolute;
+  left: 5%;
+  bottom: 7%;
+  width: 36%;
+  aspect-ratio: 3 / 4;
+  z-index: 8;
+  background: #fff;
+  border: 6px solid #fff;
+  border-radius: 3px;
+  box-shadow: 0 12px 22px rgba(42, 26, 62, .45), 0 0 0 1px rgba(42, 26, 62, .3);
+  transform: rotate(-7deg);
+  overflow: hidden;
+  animation: none;
+  opacity: 1;
+}
+.env-photo[hidden] { display: none !important; }
+.env-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1px;
+}
+.envelope.is-open .env-photo { z-index: 9; }
+
+/* 拍照界面的人物小贴纸 */
+.sticker-girl {
+  position: fixed;
+  right: 6px;
+  bottom: 116px;
+  width: 92px;
+  height: auto;
+  z-index: 6;
+  transform: rotate(-7deg);
+  filter:
+    drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff)
+    drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)
+    drop-shadow(0 10px 16px rgba(42, 26, 62, .35));
+  animation: bob 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ============================================================
+   v6 · 许愿提示 + 贴纸放进取景框
+   ============================================================ */
+
+.wish-prompt {
+  margin: 0 0 2px;
+  text-align: center;
+  font-family: 'Hand', 'Silk', 'PingFang SC', monospace;
+  font-size: 21px;
+  letter-spacing: .02em;
+  color: #a05cd0;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, .9);
+}
+
+/* 人物贴纸：放进取景框内部左下角 */
+.prop--girl {
+  left: 3%;
+  top: auto;
+  bottom: 4%;
+  width: 30%;
+  transform: rotate(-5deg);
+  opacity: .96;
+}
+/* 旧的框外贴纸样式作废 */
+.sticker-girl { display: none; }
+
+/* 许愿提示：移到蛋糕上方，留出烛焰空间 */
+.wish-prompt {
+  margin: 6px 0 0;
+  position: relative;
+  z-index: 3;
+}
+.cake-wrap { padding-top: 42px; }
+
+/* ============================================================
+   v7 · 性能优化（手机不再卡）
+   ============================================================ */
+.bg-aurora { filter: blur(58px) saturate(1.15); opacity: .42; animation-duration: 44s; }
+.bg-stars { animation-duration: 90s; opacity: .55; }
+.bg-grid { opacity: .3; }
+.win::before { opacity: .28; }
+.chip, .cam-tag { backdrop-filter: none; }
+.polaroid, .win, .btn--hero { filter: none; }
+@media (max-width: 520px) {
+  .bg-grid { display: none; }
+  .btn--hero { animation: none; }
+}
+
+/* ============================================================
+   v8 · Y2K 金属银紫 / 镭射水钻风（参考图：chrome + 亮片 + CD）
+   ============================================================ */
+
+/* 金属银紫底 + 粉色反光 */
+body {
+  background:
+    radial-gradient(120% 70% at 8% -4%, #ffffff 0%, rgba(255, 255, 255, 0) 52%),
+    radial-gradient(90% 60% at 88% 4%, #ded9ff 0%, rgba(222, 217, 255, 0) 58%),
+    radial-gradient(120% 90% at 50% 104%, #ffd3ec 0%, rgba(255, 211, 236, 0) 62%),
+    linear-gradient(168deg, #f2f4fb 0%, #d8d2ef 32%, #efe3f7 62%, #cfe0f3 100%);
+}
+
+/* 水钻亮片层 */
+.glitter-field {
+  position: fixed;
+  inset: -10%;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpath d='M70 22l5 18 18 5-18 5-5 18-5-18-18-5 18-5z' fill='%23ffffff' opacity='.85'/%3E%3Cpath d='M26 96l3 11 11 3-11 3-3 11-3-11-11-3 11-3z' fill='%23fff3b0' opacity='.8'/%3E%3Cpath d='M116 104l2.5 9 9 2.5-9 2.5-2.5 9-2.5-9-9-2.5 9-2.5z' fill='%23ffd6f0' opacity='.9'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  opacity: .55;
+  animation: glitterDrift 70s linear infinite;
+  mix-blend-mode: screen;
+}
+@keyframes glitterDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-140px, 140px, 0); }
+}
+
+/* 刊头：chrome 金属字 */
+.masthead {
+  margin: 6px 0 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+.masthead__vol {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1.5px solid #2a1a3e;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ffffff, #d6dcf2 50%, #ffffff);
+  font-family: 'Pixel', monospace;
+  font-size: 8px;
+  letter-spacing: .18em;
+  color: #3a2b4a;
+  box-shadow: 0 2px 0 rgba(42, 26, 62, .25);
+}
+.masthead__title {
+  font-family: 'Pixel', monospace;
+  font-size: clamp(16px, 6.4vw, 24px);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: transparent;
+  background-image: linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #c7d1ec 42%, #7f90bb 50%, #ffffff 58%, #ffffff 74%, #d5def4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1.6px #2a1a3e;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 2px 0 rgba(255, 255, 255, .85)) drop-shadow(0 4px 10px rgba(120, 110, 180, .45));
+}
+.masthead__sub {
+  font-family: 'Silk', monospace;
+  font-size: 6.5px;
+  letter-spacing: .22em;
+  color: #6b5c85;
+}
+
+/* chrome 椭圆小徽章 */
+.cbadge {
+  position: absolute;
+  padding: 3px 11px;
+  border: 1.6px solid #2a1a3e;
+  border-radius: 999px;
+  font-family: 'Hand', 'Silk', cursive;
+  font-size: 15px;
+  line-height: 1.1;
+  letter-spacing: .02em;
+  box-shadow: 0 3px 0 rgba(42, 26, 62, .28), inset 0 2px 0 rgba(255, 255, 255, .9), inset 0 -4px 6px rgba(150, 120, 190, .25);
+  z-index: 3;
+  pointer-events: none;
+}
+.cbadge--angel {
+  left: 2%;
+  top: 26%;
+  transform: rotate(-9deg);
+  background: linear-gradient(180deg, #ffffff, #d9defc 55%, #ffffff);
+  color: #4a3a6a;
+}
+.cbadge--coool {
+  right: 3%;
+  bottom: 20%;
+  transform: rotate(7deg);
+  background: linear-gradient(180deg, #ffd9f2, #ff8fd0 60%, #ffd9f2);
+  color: #7d1a52;
+}
+.cbadge--y2k {
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%) rotate(-2deg);
+  font-family: 'Pixel', monospace;
+  font-size: 9px;
+  letter-spacing: .16em;
+  background: linear-gradient(180deg, #ffffff, #c9d2ec 50%, #ffffff);
+  color: #2a1a3e;
+}
+
+/* 标题：银色 chrome 描边 */
+h1.title {
+  color: transparent;
+  background-image: linear-gradient(180deg, #ffffff 0%, #ffffff 28%, #cdd6ef 44%, #8f9fc7 52%, #ffffff 60%, #ffffff 78%, #dbe4f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 2px #2a1a3e;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, .9), 0 7px 16px rgba(120, 110, 180, .4);
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, .5));
+}
+
+/* 窗口标题栏：金属银 + 粉色高光 */
+.win__bar {
+  background: linear-gradient(180deg, #ffffff 0%, #dfe5f7 22%, #b9c4e2 46%, #eef2ff 62%, #cfd8ef 100%);
+  color: #241a3a;
+}
+.win__bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 22%;
+  background: linear-gradient(90deg, rgba(255, 143, 208, .85), rgba(255, 143, 208, 0));
+  pointer-events: none;
+}
+.win__menu { background: linear-gradient(180deg, #f5f2fd, #e6e1f6); }
+
+/* 按钮：加 chrome 外圈 + 高光 */
+.btn {
+  box-shadow:
+    0 4px 0 #2a1a3e,
+    0 0 0 2px rgba(255, 255, 255, .75),
+    0 10px 22px rgba(120, 90, 160, .32),
+    inset 0 2px 0 rgba(255, 255, 255, .95);
+}
+.btn--hero {
+  background: linear-gradient(180deg, #ffffff 0%, #ffb6e6 26%, #ff5fb2 62%, #d43f9c 100%);
+}
+
+/* 修正：标题栏需要定位上下文，否则粉色高光会铺满整窗 */
+.win__bar { position: relative; overflow: hidden; }
+.win__bar::after { width: 26%; }
+
+/* ============================================================
+   v9 · 芭比粉大字 + 翻相册即时更新
+   ============================================================ */
+
+/* 第一面所有大字：芭比粉 + 白描边 + 深色落影（贴纸感） */
+h1.title {
+  color: #e0218a;
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-stroke: 3px #ffffff;
+  paint-order: stroke fill;
+  text-shadow:
+    0 3px 0 #2a1a3e,
+    0 7px 18px rgba(224, 33, 138, .45);
+  filter: drop-shadow(0 0 16px rgba(255, 105, 180, .45));
+}
+.masthead__title {
+  color: #e0218a;
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-stroke: 1.6px #ffffff;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 rgba(42, 26, 62, .35), 0 0 14px rgba(255, 105, 180, .5);
+  filter: none;
+}
+.cbadge--angel { color: #e0218a; }
+
+/* 礼物：模糊照片 + 问号贴纸 */
+.gift-q {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2.5px solid #2a1a3e;
+  background: radial-gradient(circle at 34% 30%, #fff, #ffd6f0 55%, #ff8fd0);
+  font-family: 'Pixel', monospace;
+  font-size: 26px;
+  color: #c2187a;
+  box-shadow: 0 4px 0 rgba(42, 26, 62, .3), inset 0 2px 0 #fff;
+  z-index: 2;
+}
+
+/* ============================================================
+   v10 · 信纸排版（长信可滚动）
+   ============================================================ */
+.letter-read {
+  max-height: 46vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background:
+    repeating-linear-gradient(180deg, rgba(240, 230, 255, .55) 0 1px, transparent 1px 26px),
+    #fffdf8;
+  text-align: left;
+  line-height: 1.95;
+  letter-spacing: .01em;
+}
+.letter-read::-webkit-scrollbar { width: 0; height: 0; }
+.letter-read .line { margin: 0 0 12px; }
+.letter-read .line:last-child { margin-bottom: 0; }
+.letter-to {
+  font-size: 19px;
+  color: #b0227a;
+}
+.letter-sign {
+  margin-top: 14px;
+  text-align: right;
+  font-size: 20px;
+  color: #e0218a;
+  text-shadow: 0 1px 0 #fff;
+}

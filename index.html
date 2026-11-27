@@ -1,0 +1,434 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#ffd9f2" />
+<title>张奕宸 · 12.28</title>
+<link rel="stylesheet" href="./css/style.css?v=20261127-18" />
+</head>
+<body>
+
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-stars" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="glitter-field" aria-hidden="true"></div>
+
+<!-- ============ reusable sticker symbols ============ -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <linearGradient id="gDolphin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fd8ff"/><stop offset="1" stop-color="#4aa8e8"/>
+    </linearGradient>
+    <linearGradient id="gCD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd6f0"/><stop offset=".35" stop-color="#c9b4ff"/>
+      <stop offset=".7" stop-color="#9fe6ff"/><stop offset="1" stop-color="#fff3b0"/>
+    </linearGradient>
+    <linearGradient id="gBead" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd6f0"/><stop offset="1" stop-color="#ff6cbb"/>
+    </linearGradient>
+    <linearGradient id="gAqua" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8fbff"/><stop offset="1" stop-color="#7fe4ff"/>
+    </linearGradient>
+
+    <symbol id="sym-dolphin" viewBox="0 0 100 100">
+      <path d="M14 62c10-20 30-32 50-30 8 1 14 4 18 8-6 2-9 6-10 11 8-2 15 0 18 5-9 3-15 9-22 12-14 6-33 5-46-2z"
+            fill="url(#gDolphin)" stroke="#2a1a3e" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M40 34c-4-10 2-16 10-18-2 7 0 12 4 16z" fill="url(#gDolphin)" stroke="#2a1a3e" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M60 60c4 7 12 10 20 8-4-6-9-9-14-9z" fill="#b9ecff" stroke="#2a1a3e" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="74" cy="46" r="2.6" fill="#2a1a3e"/>
+    </symbol>
+
+    <symbol id="sym-fish" viewBox="0 0 100 100">
+      <circle cx="50" cy="52" r="40" fill="url(#gAqua)" stroke="#2a1a3e" stroke-width="2.5"/>
+      <circle cx="38" cy="34" r="7" fill="#fff" opacity=".75"/>
+      <path d="M36 52c8-8 22-8 30 0-8 8-22 8-30 0z" fill="#ff8fd0" stroke="#2a1a3e" stroke-width="2"/>
+      <path d="M66 52l10-8v16z" fill="#ff6cbb" stroke="#2a1a3e" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="42" cy="50" r="1.8" fill="#2a1a3e"/>
+      <circle cx="62" cy="72" r="3" fill="#fff" opacity=".8"/>
+      <circle cx="70" cy="64" r="2" fill="#fff" opacity=".7"/>
+    </symbol>
+
+    <symbol id="sym-cd" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="42" fill="url(#gCD)" stroke="#2a1a3e" stroke-width="2.5"/>
+      <circle cx="50" cy="50" r="13" fill="#fffafd" stroke="#2a1a3e" stroke-width="2.5"/>
+      <circle cx="50" cy="50" r="5" fill="#cfeaff" stroke="#2a1a3e" stroke-width="2"/>
+      <path d="M62 30l14-4v18c0 4-6 6-9 3s-1-7 3-8" fill="none" stroke="#2a1a3e" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M18 40c14 8 50 8 64 0" stroke="#fff" stroke-width="3" opacity=".6" fill="none"/>
+    </symbol>
+
+    <symbol id="sym-bead" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="38" fill="url(#gBead)" stroke="#2a1a3e" stroke-width="2.5"/>
+      <ellipse cx="38" cy="34" rx="13" ry="8" fill="#fff" opacity=".75" transform="rotate(-24 38 34)"/>
+      <path d="M50 12a38 38 0 0 0 0 76 22 22 0 0 1 0-76z" fill="#fff" opacity=".35"/>
+    </symbol>
+
+    <symbol id="sym-spark" viewBox="0 0 100 100">
+      <path d="M50 6l9 33 33 11-33 11-9 33-9-33-33-11 33-11z" fill="#fff" stroke="#ffb6e6" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ chrome ============ -->
+<div class="topbar">
+  <button class="chip" id="musicBtn" aria-pressed="false">♪ MUSIC OFF</button>
+  <button class="chip" id="restartBtn">↺ RESTART</button>
+</div>
+<div class="dots" id="dots"></div>
+<div class="toast" id="toast"></div>
+<div class="flash" id="flash"></div>
+<div class="confetti" id="confetti"></div>
+<video id="sensor" class="sr" playsinline muted autoplay></video>
+
+<!-- ============ 0 · BOOT ============ -->
+<section class="scene is-active" id="scene0" data-scene="0">
+  <div class="stage">
+    <div class="float-stickers">
+      <svg width="52" height="52" style="top:-26px;right:8px"><use href="#sym-cd"/></svg>
+      <svg width="40" height="40" style="bottom:-18px;left:-8px"><use href="#sym-bead"/></svg>
+    </div>
+
+    <div class="win">
+      <div class="win__bar">
+        <span class="win__title"><span class="win__dot"></span>BIRTHDAY.EXE — 12.28</span>
+        <span class="win__ctrl">
+          <button class="win__btn" aria-hidden="true">_</button>
+          <button class="win__btn" aria-hidden="true">□</button>
+          <button class="win__btn" aria-hidden="true">×</button>
+        </span>
+      </div>
+      <div class="win__menu"><span>File</span><span>Edit</span><span>Type</span><span>Select</span><span>Help</span></div>
+      <div class="win__body">
+        <p class="kicker">A LITTLE SITE FOR YOU · DEC 28</p>
+
+        <div class="masthead">
+          <span class="masthead__vol">VOL.1</span>
+          <span class="masthead__title">y2k birthday</span>
+          <span class="masthead__sub">60 PAGES OF SHINY THINGS · 1998 → 12.28</span>
+        </div>
+
+        <div class="cover">
+          <span class="cover__tag">12 · 28</span>
+          <span class="cbadge cbadge--angel">angel</span>
+          <span class="cbadge cbadge--coool">coool</span>
+          <span class="cbadge cbadge--y2k">2000</span>
+          <img class="cover__img" src="./assets/cover.webp" alt="张奕宸" />
+        </div>
+
+        <h1 class="title">张奕宸<br/>生日快乐</h1>
+        <p class="lede">你好呀粑粑公主，<br/>这是一个独属于你的网站，<br/>希望可以给你带来幸福！生日快乐！</p>
+        <p class="error-line">Error 404: Reality not found.<br/>only cute dreams ahead.</p>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track">
+            <span>★ HAPPY BIRTHDAY YICHEN ★ 12·28 ★ ONLY CUTE DREAMS AHEAD ★ 生日快乐 ★ MEMORY LOADING ★</span>
+            <span>★ HAPPY BIRTHDAY YICHEN ★ 12·28 ★ ONLY CUTE DREAMS AHEAD ★ 生日快乐 ★ MEMORY LOADING ★</span>
+          </div>
+        </div>
+
+        <div class="hint" id="coverHint" hidden style="margin-top:10px">
+          <span class="glyph">🤏</span>
+          <span>拇指和食指 <b>捏一下</b> · 有惊喜</span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn--hero" id="startBtn"><span class="btn__star">✦</span> 点击开始</button>
+          <button class="btn" id="coverSkip" hidden>进入 ▸ 下一步</button>
+        </div>
+        <p class="tiny-note">需要摄像头 · 请用手机浏览器打开</p>
+      </div>
+      <div class="win__status">
+        <span class="cell">Begin</span>
+        <span class="cell" id="clock">12:00 PM</span>
+      </div>
+    </div>
+  </div>
+  <svg class="sticker s1" viewBox="0 0 100 100"><use href="#sym-dolphin"/></svg>
+  <svg class="sticker s2" viewBox="0 0 100 100"><use href="#sym-fish"/></svg>
+  <svg class="sticker s3" viewBox="0 0 100 100"><use href="#sym-spark"/></svg>
+  <svg class="sticker s4" viewBox="0 0 100 100"><use href="#sym-cd"/></svg>
+  <svg class="sticker s5" viewBox="0 0 100 100"><use href="#sym-bead"/></svg>
+  <svg class="sticker s6" viewBox="0 0 100 100"><use href="#sym-spark"/></svg>
+  <div class="badge-love">100%<br/>LOVE</div>
+  <div class="fx-layer" id="hearts" aria-hidden="true"></div>
+  <div class="fx-layer" id="balloons" aria-hidden="true"></div>
+  <div class="love-caption" id="loveCaption" aria-hidden="true"></div>
+  <div class="cam-panel mini" id="coverCam" hidden>
+    <video class="cam-video" playsinline muted></video>
+    <canvas class="cam-canvas"></canvas>
+    <div class="cam-off">CAM</div>
+    <div class="cam-tag tl"><span class="rec"></span>HAND</div>
+  </div>
+</section>
+
+<!-- ============ 1 · WISH ============ -->
+<section class="scene" id="scene1" data-scene="1">
+  <div class="stage">
+    <div class="win">
+      <div class="win__bar">
+        <span class="win__title"><span class="win__dot"></span>WISH.EXE — 01</span>
+        <span class="win__ctrl"><button class="win__btn" data-prev>×</button></span>
+      </div>
+      <div class="win__menu"><span>File</span><span>Edit</span><span>Blow</span><span>Help</span></div>
+      <div class="win__body">
+        <p class="kicker">STEP 01 / 04 · MAKE A WISH</p>
+
+        <p class="wish-prompt">许个愿望，然后吹灭蜡烛吧！</p>
+        <div class="cake-wrap">
+          <div class="cake" id="cake">
+            <div class="plate"></div>
+            <div class="tier tier-1"></div>
+            <div class="tier tier-2"></div>
+            <div class="drip"></div>
+            <div class="candle" style="left:34px"><span class="flame"></span></div>
+            <div class="candle" style="left:90px"><span class="flame"></span></div>
+            <div class="candle" style="left:146px"><span class="flame"></span></div>
+          </div>
+        </div>
+
+        <div class="hint" id="micHint">
+          <span class="glyph">🎤</span>
+          <span>对着麦克风 <b>轻轻吹一口气</b>，蜡烛就会灭掉</span>
+        </div>
+        <div class="meter" style="margin-top:8px"><i id="micMeter"></i></div>
+
+        <p class="wish-text" id="wishText">
+          愿所有好事都发生在你身上，<br/>
+          愿 12.28 这天，你被认真对待。<br/>
+          <span class="hand" style="font-size:16px;color:#a05cd0">— 许愿成功 · WISH SAVED —</span>
+        </p>
+
+        <div class="btn-row">
+          <button class="btn btn--ghost" id="blowFallback">帮我吹（点击兜底）</button>
+          <button class="btn" id="toGift" hidden>下一步 ▸</button>
+        </div>
+      </div>
+      <div class="win__status"><span class="cell">WISH.SYS</span><span class="cell">mic · local only</span></div>
+    </div>
+  </div>
+  <svg class="sticker s2" viewBox="0 0 100 100"><use href="#sym-spark"/></svg>
+  <svg class="sticker s3" viewBox="0 0 100 100"><use href="#sym-bead"/></svg>
+</section>
+
+<!-- ============ 2 · GIFT ============ -->
+<section class="scene" id="scene2" data-scene="2">
+  <div class="stage">
+    <div class="win">
+      <div class="win__bar">
+        <span class="win__title"><span class="win__dot"></span>GIFT.EXE — 02</span>
+        <span class="win__ctrl"><button class="win__btn" data-prev>×</button></span>
+      </div>
+      <div class="win__menu"><span>File</span><span>Edit</span><span>Open</span><span>Help</span></div>
+      <div class="win__body">
+
+        <div class="cam-panel" id="giftCam">
+          <video class="cam-video" playsinline muted></video>
+          <canvas class="cam-canvas"></canvas>
+          <div class="cam-off">CAMERA OFF<br/>需要允许摄像头</div>
+          <div class="cam-tag tl"><span class="rec"></span>HAND CAM</div>
+          <div class="cam-tag tr">FIST → OPEN</div>
+          <div class="cam-corner a"></div><div class="cam-corner b"></div>
+          <div class="cam-corner c"></div><div class="cam-corner d"></div>
+        </div>
+
+        <div class="hint" id="giftHint" style="margin-top:10px">
+          <span class="glyph">✊</span>
+          <span>先把手 <b>握成拳头</b>，再 <b>张开五指</b> —— 礼物就会打开</span>
+        </div>
+
+        <div class="gift-stage">
+          <div class="gift" id="gift">
+            <div class="body"></div>
+            <div class="vribbon"></div>
+            <div class="lid"></div>
+            <div class="bow">
+              <svg viewBox="0 0 100 50" width="62" height="30">
+                <path d="M50 26c-10-16-30-20-34-8-3 9 12 16 34 8z" fill="#ff8fd0" stroke="#2a1a3e" stroke-width="2.6"/>
+                <path d="M50 26c10-16 30-20 34-8 3 9-12 16-34 8z" fill="#ff8fd0" stroke="#2a1a3e" stroke-width="2.6"/>
+                <circle cx="50" cy="26" r="7" fill="#ffd6f0" stroke="#2a1a3e" stroke-width="2.6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="gift-reveal" id="giftReveal">
+          <div class="polaroid" style="width:100%;transform:rotate(-1deg)">
+            <div class="photo">
+              <img id="giftImg" src="./assets/gift.jpg" alt="?" style="filter:blur(1.5px) saturate(1.05)" />
+              <span class="gift-q">?</span>
+            </div>
+            <div class="cap">礼物下一次再给你！</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn--ghost" id="giftFallback">直接拆开</button>
+          <button class="btn" id="toMemory" hidden>下一步 ▸</button>
+        </div>
+      </div>
+      <div class="win__status"><span class="cell">OPEN.SYS</span><span class="cell" id="giftState">waiting for hand…</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · MEMORY ============ -->
+<section class="scene" id="scene3" data-scene="3">
+  <div class="stage">
+    <div class="win">
+      <div class="win__bar">
+        <span class="win__title"><span class="win__dot"></span>MEMORY.EXE — 03</span>
+        <span class="win__ctrl"><button class="win__btn" data-prev>×</button></span>
+      </div>
+      <div class="win__menu"><span>File</span><span>View</span><span>Slide</span><span>Help</span></div>
+      <div class="win__body">
+
+        <div class="cam-panel" id="memCam" style="aspect-ratio:16/6">
+          <video class="cam-video" playsinline muted></video>
+          <canvas class="cam-canvas"></canvas>
+          <div class="cam-off">CAMERA OFF</div>
+          <div class="cam-tag tl"><span class="rec"></span>HAND CAM</div>
+          <div class="cam-tag tr">INDEX → RIGHT</div>
+          <div class="cam-corner a"></div><div class="cam-corner b"></div>
+          <div class="cam-corner c"></div><div class="cam-corner d"></div>
+        </div>
+
+        <div class="hint" id="memHint" style="margin-top:10px">
+          <span class="glyph">☝️</span>
+          <span>只伸出 <b>食指</b>，从左往右滑 —— 翻下一张（回翻点左边 PREV）</span>
+        </div>
+
+        <div class="stack">
+          <article class="polaroid" id="polaroid">
+            <div class="photo">
+              <img id="phImg" alt="memory" hidden />
+              <span class="ph-label" id="phLabel">PHOTO 01</span>
+            </div>
+            <div class="cap" id="phCap">变熟络的瞬间</div>
+          </article>
+        </div>
+
+        <div class="mem-bar">
+          <button class="chip" id="memPrev">◂ PREV</button>
+          <span class="page" id="memPage">MEMORY 01 / 05</span>
+          <button class="chip" id="memNext">NEXT ▸</button>
+        </div>
+      </div>
+      <div class="win__status"><span class="cell">SLIDE.SYS</span><span class="cell" id="memState">waiting for hand…</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · PHOTO ============ -->
+<section class="scene" id="scene4" data-scene="4">
+  <div class="stage">
+    <div class="win">
+      <div class="win__bar">
+        <span class="win__title"><span class="win__dot"></span>PHOTO.EXE — 04</span>
+        <span class="win__ctrl"><button class="win__btn" data-prev>×</button></span>
+      </div>
+      <div class="win__menu"><span>File</span><span>Capture</span><span>Filter</span><span>Help</span></div>
+      <div class="win__body shoot-stage">
+
+        <div class="cam-panel" id="photoCam" style="aspect-ratio:3/4">
+          <video class="cam-video" playsinline muted></video>
+          <canvas class="cam-canvas" id="photoOverlay"></canvas>
+          <div class="cam-off">CAMERA OFF<br/>需要允许摄像头</div>
+          <div class="face-guide"></div>
+          <div class="prop-layer">
+            <img class="prop prop--hat" src="./assets/hat.png" alt="" />
+            <img class="prop prop--cake" src="./assets/cake.png" alt="" />
+            <img class="prop prop--girl" src="./assets/sticker-girl.webp" alt="" />
+          </div>
+          <div class="cam-tag tl"><span class="rec"></span>REC</div>
+          <div class="cam-tag tr" id="photoDate">12.28</div>
+          <div class="cam-corner a"></div><div class="cam-corner b"></div>
+          <div class="cam-corner c"></div><div class="cam-corner d"></div>
+          <div class="countdown" id="countdown">3</div>
+        </div>
+
+        <div class="hint" id="photoHint" style="margin-top:10px">
+          <span class="glyph">🤏</span>
+          <span>拇指和食指 <b>捏一下</b> —— 快门</span>
+        </div>
+
+        <div class="shot-card" id="shotCard">
+          <img id="shotImg" alt="birthday memory" />
+          <div class="cap">a moment to keep.</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn--aqua" id="shutterBtn">◉ 快门</button>
+          <button class="btn" id="toLetter">下一步 · 拆信 ▸</button>
+          <a class="btn btn--ghost" id="saveBtn" download="yichen-1228.jpg" hidden>⤓ 保存照片</a>
+        </div>
+        <p class="tiny-note" id="photoHintNote">拍到的照片会贴到下一幕的信封上</p>
+      </div>
+      <div class="win__status"><span class="cell">CAPTURE.SYS</span><span class="cell" id="photoState">waiting for hand…</span></div>
+    </div>
+  </div>
+  <svg class="sticker s1" viewBox="0 0 100 100"><use href="#sym-spark"/></svg>
+  <svg class="sticker s3" viewBox="0 0 100 100"><use href="#sym-cd"/></svg>
+</section>
+
+<!-- ============ 5 · LETTER ============ -->
+<section class="scene" id="scene5" data-scene="5">
+  <div class="stage">
+    <div class="win">
+      <div class="win__bar">
+        <span class="win__title"><span class="win__dot"></span>LETTER.EXE — 05</span>
+        <span class="win__ctrl"><button class="win__btn" data-prev>×</button></span>
+      </div>
+      <div class="win__menu"><span>File</span><span>Seal</span><span>Open</span><span>Help</span></div>
+      <div class="win__body">
+
+        <div class="cam-panel" id="letterCam" style="aspect-ratio:16/6">
+          <video class="cam-video" playsinline muted></video>
+          <canvas class="cam-canvas"></canvas>
+          <div class="cam-off">CAMERA OFF</div>
+          <div class="cam-tag tl"><span class="rec"></span>HAND CAM</div>
+          <div class="cam-tag tr">PALM FLIP</div>
+          <div class="cam-corner a"></div><div class="cam-corner b"></div>
+          <div class="cam-corner c"></div><div class="cam-corner d"></div>
+        </div>
+
+        <div class="hint" id="letterHint" style="margin-top:10px">
+          <span class="glyph">🖐</span>
+          <span>把手掌 <b>手心朝下</b>，再 <b>翻成朝上</b> —— 信封会打开</span>
+        </div>
+
+        <div class="envelope" id="envelope">
+          <div class="back"></div>
+          <div class="env-photo" id="envPhotoWrap" hidden>
+            <img id="envPhoto" alt="our moment" />
+          </div>
+          <div class="env-photo-hint" id="envPhotoHint">拍照那一幕拍的照片<br/>会贴在这里</div>
+          <div class="letter-paper"></div>
+          <div class="flap"></div>
+          <div class="wax">12.28</div>
+        </div>
+
+        <div class="letter-read" id="letterRead">
+          <div class="line letter-to">to 张奕宸：</div>
+          <div class="line">生日快乐！第一眼见到你的时候觉得你好漂亮，军训和你熟络起来之后，觉得你怎么这么抽象又大方。可能因为从小家庭教育的原因，我是一个把自己逼得比较紧的人，有点害怕犯错，对周围的人也不敢直接表达自己的情感。和你相处的过程中，刚开始觉得你怎么能这么松弛，对很多事情好像不是很在意。本来我不是很理解，但是大学事情多起来就会犯各种各样的错误，很多时候是你的钝感力和乐观感染着我，也改变着我。谢谢你给我带来的所有快乐与幸福，希望我也能将同等的开心与感动回报给你。</div>
+          <div class="line">同时，我不止一次地说过，是你让我能更加勇敢地表达自己的情感。我之前觉得自己本质上绝对是一个 i 人，直接表达爱对我来说是一件十分尴尬的事情。但是和你相处的过程中，我慢慢发现，我可以从他人身上获取很多的力量，我也不再因为“直接表达爱”而尴尬。</div>
+          <div class="line">所以，希望你的 19 岁依旧可以很开心很幸福，依旧有很多爱你的人，依旧可以最爱你自己。</div>
+          <div class="line letter-sign">张奕宸我爱你！</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn--ghost" id="backToPhoto" hidden>← 回去拍一张</button>
+          <button class="btn btn--ghost" id="letterFallback">直接打开</button>
+          <button class="btn" id="restartEnd" hidden>↺ 再看一次</button>
+        </div>
+      </div>
+      <div class="win__status"><span class="cell">OPEN.SYS</span><span class="cell" id="letterState">waiting for hand…</span></div>
+    </div>
+  </div>
+  <svg class="sticker s2" viewBox="0 0 100 100"><use href="#sym-spark"/></svg>
+  <svg class="sticker s4" viewBox="0 0 100 100"><use href="#sym-bead"/></svg>
+</section>
+
+<script src="./vendor/mediapipe/hands.js?v=20261127-6"></script>
+<script type="module" src="./js/app.mjs?v=20261127-18"></script>
+</body>
+</html>

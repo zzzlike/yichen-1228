@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="hatG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9ec8"/>
+      <stop offset="0.5" stop-color="#ff5fb2"/>
+      <stop offset="1" stop-color="#b58cff"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#2a1a3e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M100 26 L152 142 L48 142 Z" fill="url(#hatG)"/>
+    <path d="M74 96 L126 96" stroke="#fff" stroke-width="9" opacity="0.85"/>
+    <path d="M64 118 L136 118" stroke="#fff" stroke-width="9" opacity="0.85"/>
+    <circle cx="100" cy="26" r="16" fill="#fff3b0"/>
+    <path d="M48 142 L152 142" stroke-width="7"/>
+    <path d="M100 142 L100 156" stroke-width="6"/>
+  </g>
+</svg>

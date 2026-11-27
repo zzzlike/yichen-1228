@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="cakeG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff2fb"/>
+      <stop offset="1" stop-color="#ffb6e6"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#2a1a3e" stroke-width="6" stroke-linejoin="round">
+    <path d="M40 118 Q100 100 160 118 L160 168 Q100 182 40 168 Z" fill="url(#cakeG)"/>
+    <path d="M40 118 Q100 100 160 118" fill="none" stroke="#ff5fb2" stroke-width="10" opacity="0.75"/>
+    <rect x="94" y="60" width="12" height="42" rx="4" fill="#fffafd"/>
+    <path d="M94 74 L106 74 M94 86 L106 86" stroke="#ff5fb2" stroke-width="5"/>
+    <path d="M100 34 C108 46 112 52 106 58 C102 62 96 60 95 54 C94 48 98 42 100 34 Z" fill="#ffce4a"/>
+    <circle cx="64" cy="132" r="7" fill="#ff5470"/>
+    <circle cx="92" cy="140" r="7" fill="#7fe4ff"/>
+    <circle cx="124" cy="136" r="7" fill="#b58cff"/>
+    <circle cx="148" cy="128" r="7" fill="#fff3b0"/>
+  </g>
+</svg>
