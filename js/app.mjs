@@ -412,19 +412,47 @@ async function initMedia() {
   }
 }
 
+/* 手势状态小胶囊（诊断用，能直接看出模型有没有加载、有没有看到手） */
+function setHandStatus(text, good) {
+  let el = document.getElementById('handStatus');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'handStatus';
+    el.className = 'hand-status';
+    document.body.appendChild(el);
+  }
+  el.textContent = text || '';
+  el.hidden = !text;
+  el.classList.toggle('is-good', !!good);
+}
 /* ---------------- hand engine ---------------- */
 function ensureEngine() {
   if (state.engine) return state.engine;
   state.engine = new HandEngine({
     video: $('#sensor'),
     onFrame: onHandFrame,
-    onStatus: () => {}
+    onStatus: (s) => {
+      if (s.state === 'loading') setHandStatus('⏳ 手势模型加载中');
+      else if (s.state === 'ready') { state.engineReady = true; setHandStatus('✅ 模型就绪'); }
+      else if (s.state === 'unsupported') setHandStatus('⚠️ 手势引擎不可用');
+      else if (s.state === 'error') setHandStatus('⚠️ ' + s.message);
+    }
   });
   state.engine.start();
   return state.engine;
 }
 
+let __lastHandAt = 0;
 function onHandFrame(f) {
+  if (!f.hasHand) {
+    if (state.engineReady && performance.now() - __lastHandAt > 1800) {
+      setHandStatus('👀 看不到手 · 靠近点/亮点');
+    }
+  } else {
+    __lastHandAt = performance.now();
+    setHandStatus('✋ 看到手了', true);
+  }
+
   if (!state.detector) return;
   if (performance.now() < (state.armAt || 0)) return;   // 刚进这一幕，先静默一下
   state.detector.frame(f, f.ts);
@@ -548,6 +576,7 @@ function go(n) {
   updateDots(n);
   try { scenes[n] && scenes[n].enter && scenes[n].enter(); } catch (e) { console.warn(e); }
   state.armAt = performance.now() + 800;
+  setHandStatus('');
 }
 
 /* ---------------- scene 1: blow ---------------- */

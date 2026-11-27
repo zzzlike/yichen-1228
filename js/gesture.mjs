@@ -29,6 +29,11 @@ export class HandEngine {
     this.running = false;
     this.frames = 0;
     this.ready = false;
+    // 推理用的低分辨率画布（手机更快）
+    this.sensorCanvas = document.createElement('canvas');
+    this.sensorCanvas.width = 320;
+    this.sensorCanvas.height = 240;
+    this.sensorCtx = this.sensorCanvas.getContext('2d');
   }
 
   setOverlay(canvas) {
@@ -75,6 +80,7 @@ export class HandEngine {
 
     this.hands = hands;
     this.onStatus({ state: 'ready', message: '手势模型就绪' });
+    hands.setOptions && null;
     this._loop();
     return true;
   }
@@ -92,12 +98,23 @@ export class HandEngine {
       if (ts - this.last < 38) return;              // ~26fps，跟手更好
       const v = this.video;
       if (!v || v.readyState < 2 || !v.videoWidth) return;
+
+      // 缩到 320 宽再推理：手机 CPU 压力小很多，帧率更稳
+      const cw = 320;
+      const ch = Math.round((cw * v.videoHeight) / v.videoWidth) || 240;
+      if (this.sensorCanvas.width !== cw || this.sensorCanvas.height !== ch) {
+        this.sensorCanvas.width = cw;
+        this.sensorCanvas.height = ch;
+      }
+      this.sensorCtx.drawImage(v, 0, 0, cw, ch);
+
       this.last = ts;
       this.busy = true;
       try {
-        await this.hands.send({ image: v });
+        await this.hands.send({ image: this.sensorCanvas });
       } catch (err) {
         console.warn('hands.send', err);
+        this.onStatus({ state: 'error', message: String(err && err.message ? err.message : err) });
       } finally {
         this.busy = false;
       }

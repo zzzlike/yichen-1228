@@ -1826,3 +1826,26 @@ h1.title {
   color: #e0218a;
   text-shadow: 0 1px 0 #fff;
 }
+
+/* 手势状态小胶囊（左下角，诊断用） */
+.hand-status {
+  position: fixed;
+  left: 10px;
+  bottom: 74px;
+  z-index: 80;
+  max-width: 62vw;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #2a1a3e;
+  background: rgba(42, 26, 62, .82);
+  color: #fff;
+  font-family: 'Silk', 'PingFang SC', monospace;
+  font-size: 8.5px;
+  letter-spacing: .06em;
+  box-shadow: 0 3px 0 rgba(42, 26, 62, .25);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hand-status.is-good { background: rgba(24, 130, 84, .88); }
