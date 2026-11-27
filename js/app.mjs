@@ -426,6 +426,7 @@ function ensureEngine() {
 
 function onHandFrame(f) {
   if (!state.detector) return;
+  if (performance.now() < (state.armAt || 0)) return;   // 刚进这一幕，先静默一下
   state.detector.frame(f, f.ts);
   const hint = state.activeHint;
   if (hint) hint.classList.toggle('is-good', !!f.hasHand);
@@ -546,6 +547,7 @@ function go(n) {
   syncVideos();
   updateDots(n);
   try { scenes[n] && scenes[n].enter && scenes[n].enter(); } catch (e) { console.warn(e); }
+  state.armAt = performance.now() + 800;
 }
 
 /* ---------------- scene 1: blow ---------------- */

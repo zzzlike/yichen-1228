@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    gesture.mjs — 摄像头 + 手部关键点 → 手势特征
    模型与 wasm 全部来自 vendor/mediapipe（本地，无 CDN）
    ============================================================ */
@@ -203,12 +203,12 @@ export function makeFistOpen(onFire) {
       if (!f.hasHand) { mode = 'idle'; held = 0; return null; }
       const open4 = f.openCount;
       if (mode === 'idle') {
-        if (open4 <= 2) { held++; if (held >= 3) { mode = 'fist'; held = 0; } }
+        if (open4 <= 2) { held++; if (held >= 4) { mode = 'fist'; held = 0; } }
         else held = 0;
         return null;
       }
       if (mode === 'fist') {
-        if (open4 >= 3) {
+        if (open4 >= 4) {
           mode = 'idle'; held = 0;
           cooldown = now + 1400;
           onFire();
@@ -221,40 +221,44 @@ export function makeFistOpen(onFire) {
   };
 }
 
-/** 食指从左往右滑：翻照片（很宽松：7% 位移或快速一甩都算） */
+/** 食指从左往右滑：需要「指向手势」+ 水平位移，避免整只手晃动误触 */
 export function makeSwipe(onFire) {
   let minX = null;
+  let baseY = null;
   let t0 = 0;
   let lastX = null;
   let lastT = 0;
   let cooldown = 0;
 
-  const fire = (now) => {
-    minX = null;
-    lastX = null;
-    cooldown = now + 850;
-    onFire();
-    return 'fired';
-  };
+  const reset = () => { minX = null; baseY = null; lastX = null; };
+  const fire = (now) => { reset(); cooldown = now + 1300; onFire(); return 'fired'; };
 
   return {
-    reset() { minX = null; lastX = null; },
+    reset,
     frame(f, now) {
       if (now < cooldown) return null;
-      if (!f.hasHand) { minX = null; lastX = null; return null; }
+      if (!f.hasHand) { reset(); return null; }
+
+      // 必须是指向手势：食指伸出，中指/无名指/小指收起
+      const pointing = f.ext[1] && !f.ext[2] && !f.ext[3];
+      if (!pointing) { reset(); return null; }
 
       const x = f.indexTip.x;
+      const y = f.indexTip.y;
 
       if (minX === null) {
-        minX = x; t0 = now; lastX = x; lastT = now;
+        minX = x; baseY = y; t0 = now; lastX = x; lastT = now;
         return null;
       }
 
-      // 快速一甩（0.4 秒内横移 5%）
-      if (lastX !== null && x - lastX > 0.05 && now - lastT < 400) return fire(now);
+      // 上下抖太多就不算「横滑」
+      if (Math.abs(y - baseY) > 0.12) { minX = x; baseY = y; t0 = now; lastX = x; lastT = now; return null; }
 
-      // 累积右移（2 秒内横移 7%）
-      if (x - minX >= 0.07 && now - t0 <= 2000) return fire(now);
+      // 快速一甩：0.35 秒内横移 8%
+      if (x - lastX > 0.08 && now - lastT < 350) return fire(now);
+
+      // 稳定右移：1.6 秒内横移 12%
+      if (x - minX >= 0.12 && now - t0 <= 1600) return fire(now);
 
       if (x < minX) { minX = x; t0 = now; }
 
@@ -300,15 +304,15 @@ export function makePinch(onFire) {
     reset() { pinched = false; tight = 0; },
     frame(f, now) {
       if (!f.hasHand) { pinched = false; tight = 0; return null; }
-      if (f.pinch < 0.55) tight++; else tight = 0;
+      if (f.pinch < 0.5) tight++; else tight = 0;
 
       if (now < cooldown) {
         if (f.pinch > 0.8) pinched = false;
         return null;
       }
-      if (!pinched && tight >= 1) {
+      if (!pinched && tight >= 3) {
         pinched = true;
-        cooldown = now + 1600;
+        cooldown = now + 1900;
         tight = 0;
         onFire();
         return 'fired';
