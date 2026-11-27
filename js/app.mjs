@@ -425,6 +425,11 @@ function setHandStatus(text, good) {
   el.hidden = !text;
   el.classList.toggle('is-good', !!good);
 }
+/* 当前这一幕正在显示的那个 video（iOS 上隐藏视频不出帧，必须用可见的） */
+function activeSceneVideo() {
+  const scene = document.querySelector('.scene.is-active');
+  return scene ? scene.querySelector('video') : null;
+}
 /* ---------------- hand engine ---------------- */
 function ensureEngine() {
   if (state.engine) return state.engine;
@@ -576,6 +581,7 @@ function go(n) {
   updateDots(n);
   try { scenes[n] && scenes[n].enter && scenes[n].enter(); } catch (e) { console.warn(e); }
   state.armAt = performance.now() + 800;
+  if (state.engine) state.engine.setVideo(activeSceneVideo() || #sensor);
   setHandStatus('');
 }
 

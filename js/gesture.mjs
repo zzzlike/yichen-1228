@@ -36,6 +36,10 @@ export class HandEngine {
     this.sensorCtx = this.sensorCanvas.getContext('2d');
   }
 
+  setVideo(video) {
+    if (video && this.video !== video) this.video = video;
+  }
+
   setOverlay(canvas) {
     this.overlay = canvas;
     if (canvas) {
