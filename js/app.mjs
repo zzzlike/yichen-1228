@@ -581,7 +581,7 @@ function go(n) {
   updateDots(n);
   try { scenes[n] && scenes[n].enter && scenes[n].enter(); } catch (e) { console.warn(e); }
   state.armAt = performance.now() + 800;
-  if (state.engine) state.engine.setVideo(activeSceneVideo() || #sensor);
+  if (state.engine) state.engine.setVideo(activeSceneVideo() || $('#sensor'));
   setHandStatus('');
 }
 
