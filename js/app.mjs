@@ -254,26 +254,55 @@ function confetti(count = 26) {
 
 /* ---------------- speech ---------------- */
 let speechPrimed = false;
+
+/* iOS 上必须先用一次「真实的用户手势」把语音解锁，否则后面全是静音 */
 function primeSpeech() {
   if (!('speechSynthesis' in window) || speechPrimed) return;
   try {
-    const u = new SpeechSynthesisUtterance(' ');
-    u.volume = 0;
+    const ss = window.speechSynthesis;
+    ss.getVoices();
+    ss.onvoiceschanged = () => { try { ss.getVoices(); } catch (e) {} };
+    const u = new SpeechSynthesisUtterance('hey');
     u.lang = 'en-US';
-    window.speechSynthesis.speak(u);
+    u.volume = 0.04;
+    u.rate = 1.4;
+    ss.speak(u);
     speechPrimed = true;
+    setTimeout(() => { try { ss.resume(); } catch (e) {} }, 150);
   } catch (e) { /* ignore */ }
 }
+
+function pickVoice(lang) {
+  try {
+    const vs = window.speechSynthesis.getVoices() || [];
+    return vs.find((v) => v.lang === lang)
+      || vs.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()))
+      || null;
+  } catch (e) { return null; }
+}
+
 function say(text, lang = 'en-US') {
   if (!('speechSynthesis' in window)) return false;
   try {
-    window.speechSynthesis.cancel();
+    const ss = window.speechSynthesis;
+    ss.resume?.();
+    if (ss.speaking) ss.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang;
     u.rate = 0.92;
-    u.pitch = 1.18;
+    u.pitch = 1.15;
     u.volume = 1;
-    window.speechSynthesis.speak(u);
+    const v = pickVoice(lang);
+    if (v) u.voice = v;
+    ss.speak(u);
+    setTimeout(() => {
+      try {
+        if (!ss.speaking && !ss.pending) {
+          state.speechDead = true;
+          toast('🔊 点一下屏幕就能听到声音');
+        }
+      } catch (e) { /* ignore */ }
+    }, 800);
     return true;
   } catch (e) {
     return false;
@@ -322,6 +351,8 @@ const COVER_LINES = [
 
 function celebrate() {
   const line = COVER_LINES[coverShots % COVER_LINES.length];
+  state.lastLine = line;
+  state.coverStarted = true;
   coverShots++;
 
   sfx.sparkle();
@@ -365,25 +396,13 @@ function startCoverGesture() {
   state.activeHint = $('#coverHint');
 }
 
-/* 只把视频流接到当前幕的 video，避免 5 个 video 同时解码导致卡顿 */
+/* 摄像头只有一个，切幕时把它搬到当前幕的取景框里（不再反复开关流） */
 function syncVideos() {
-  const stream = state.videoStream;
-  document.querySelectorAll('video').forEach((v) => {
-    const scene = v.closest('.scene');
-    const need = !scene || scene.classList.contains('is-active');
-    if (need && stream) {
-      if (v.srcObject !== stream) {
-        v.srcObject = stream;
-        v.play?.().catch(() => {});
-      }
-    } else if (!need && v.srcObject) {
-      v.srcObject = null;
-    }
-  });
+  placeCam();
   $$('.cam-panel').forEach((p) => {
     const scene = p.closest('.scene');
     const on = !scene || scene.classList.contains('is-active');
-    p.classList.toggle('is-live', !!stream && on);
+    p.classList.toggle('is-live', !!state.videoStream && on);
   });
 }
 
@@ -394,6 +413,9 @@ async function initMedia() {
       video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
       audio: false
     });
+    camVideo.srcObject = state.videoStream;
+    document.body.appendChild(camVideo);
+    camVideo.play?.().catch(() => {});
     syncVideos();
     $$('.cam-panel').forEach((p) => p.classList.add('is-live'));
   } catch (err) {
@@ -425,16 +447,32 @@ function setHandStatus(text, good) {
   el.hidden = !text;
   el.classList.toggle('is-good', !!good);
 }
-/* 当前这一幕正在显示的那个 video（iOS 上隐藏视频不出帧，必须用可见的） */
-function activeSceneVideo() {
+/* ---------------- 全局唯一的摄像头元素（跟着当前幕走） ---------------- */
+const camVideo = document.createElement('video');
+camVideo.id = 'cam';
+camVideo.className = 'cam-video cam-live';
+camVideo.playsInline = true;
+camVideo.muted = true;
+camVideo.autoplay = true;
+camVideo.setAttribute('playsinline', '');
+camVideo.setAttribute('muted', '');
+
+function placeCam() {
   const scene = document.querySelector('.scene.is-active');
-  return scene ? scene.querySelector('video') : null;
+  const panel = scene ? scene.querySelector('.cam-panel') : null;
+  const target = panel || $('#camHolder');
+  if (target && camVideo.parentElement !== target) {
+    target.appendChild(camVideo);
+    camVideo.play?.().catch(() => {});
+  }
 }
+
+function activeSceneVideo() { return camVideo; }
 /* ---------------- hand engine ---------------- */
 function ensureEngine() {
   if (state.engine) return state.engine;
   state.engine = new HandEngine({
-    video: $('#sensor'),
+    video: camVideo,
     onFrame: onHandFrame,
     onStatus: (s) => {
       if (s.state === 'loading') setHandStatus('⏳ 手势模型加载中');
@@ -581,7 +619,7 @@ function go(n) {
   updateDots(n);
   try { scenes[n] && scenes[n].enter && scenes[n].enter(); } catch (e) { console.warn(e); }
   state.armAt = performance.now() + 800;
-  if (state.engine) state.engine.setVideo(activeSceneVideo() || $('#sensor'));
+  placeCam();
   setHandStatus('');
 }
 
@@ -1105,6 +1143,13 @@ function bind() {
   });
 
   $('#coverSkip')?.addEventListener('click', () => go(1));
+
+  // 点封面：重播当前这句（点击是用户手势，iOS 上一定能出声）
+  $('.cover')?.addEventListener('click', (e) => {
+    if (state.scene !== 0 || !state.coverStarted) return;
+    const line = state.lastLine;
+    if (line) say(line.speak, line.lang || 'en-US');
+  });
 
   $('#musicBtn').addEventListener('click', () => {
     state.musicOn = !state.musicOn;

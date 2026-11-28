@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#ffd9f2" />
 <title>张奕宸 · 12.28</title>
-<link rel="stylesheet" href="./css/style.css?v=20261128-05" />
+<link rel="stylesheet" href="./css/style.css?v=20261128-06" />
 </head>
 <body>
 
@@ -76,10 +76,9 @@
 </div>
 <div class="dots" id="dots"></div>
 <div class="toast" id="toast"></div>
+<div id="camHolder" class="cam-holder" aria-hidden="true"></div>
 <div class="flash" id="flash"></div>
 <div class="confetti" id="confetti"></div>
-<video id="sensor" class="sr" playsinline muted autoplay></video>
-
 <!-- ============ 0 · BOOT ============ -->
 <section class="scene is-active" id="scene0" data-scene="0">
   <div class="stage">
@@ -154,7 +153,6 @@
   <div class="fx-layer" id="balloons" aria-hidden="true"></div>
   <div class="love-caption" id="loveCaption" aria-hidden="true"></div>
   <div class="cam-panel mini" id="coverCam" hidden>
-    <video class="cam-video" playsinline muted></video>
     <canvas class="cam-canvas"></canvas>
     <div class="cam-off">CAM</div>
     <div class="cam-tag tl"><span class="rec"></span>HAND</div>
@@ -222,7 +220,6 @@
       <div class="win__body">
 
         <div class="cam-panel" id="giftCam">
-          <video class="cam-video" playsinline muted></video>
           <canvas class="cam-canvas"></canvas>
           <div class="cam-off">CAMERA OFF<br/>需要允许摄像头</div>
           <div class="cam-tag tl"><span class="rec"></span>HAND CAM</div>
@@ -283,7 +280,6 @@
       <div class="win__body">
 
         <div class="cam-panel" id="memCam" style="aspect-ratio:16/6">
-          <video class="cam-video" playsinline muted></video>
           <canvas class="cam-canvas"></canvas>
           <div class="cam-off">CAMERA OFF</div>
           <div class="cam-tag tl"><span class="rec"></span>HAND CAM</div>
@@ -330,7 +326,6 @@
       <div class="win__body shoot-stage">
 
         <div class="cam-panel" id="photoCam" style="aspect-ratio:3/4">
-          <video class="cam-video" playsinline muted></video>
           <canvas class="cam-canvas" id="photoOverlay"></canvas>
           <div class="cam-off">CAMERA OFF<br/>需要允许摄像头</div>
           <div class="face-guide"></div>
@@ -382,7 +377,6 @@
       <div class="win__body">
 
         <div class="cam-panel" id="letterCam" style="aspect-ratio:16/6">
-          <video class="cam-video" playsinline muted></video>
           <canvas class="cam-canvas"></canvas>
           <div class="cam-off">CAMERA OFF</div>
           <div class="cam-tag tl"><span class="rec"></span>HAND CAM</div>
@@ -429,6 +423,6 @@
 </section>
 
 <script src="./vendor/mediapipe/hands.js?v=20261127-6"></script>
-<script type="module" src="./js/app.mjs?v=20261128-05"></script>
+<script type="module" src="./js/app.mjs?v=20261128-06"></script>
 </body>
 </html>

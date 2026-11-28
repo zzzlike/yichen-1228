@@ -1849,3 +1849,27 @@ h1.title {
   text-overflow: ellipsis;
 }
 .hand-status.is-good { background: rgba(24, 130, 84, .88); }
+
+/* ============================================================
+   v11 · 单一摄像头元素（跟着幕走）+ 无面板幕的暂存位
+   ============================================================ */
+.cam-holder {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  overflow: hidden;
+  opacity: 0.01;
+  pointer-events: none;
+  z-index: 0;
+}
+.cam-panel video.cam-live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  background: #2a1a3e;
+}
