@@ -443,9 +443,10 @@ function setHandStatus(text, good) {
     el.className = 'hand-status';
     document.body.appendChild(el);
   }
-  el.textContent = text || '';
-  el.hidden = !text;
-  el.classList.toggle('is-good', !!good);
+  const t = text || '';
+  if (el.textContent !== t) el.textContent = t;
+  if (el.hidden !== !t) el.hidden = !t;
+  if (el.classList.contains('is-good') !== !!good) el.classList.toggle('is-good', !!good);
 }
 /* ---------------- 全局唯一的摄像头元素（跟着当前幕走） ---------------- */
 const camVideo = document.createElement('video');
@@ -620,6 +621,7 @@ function go(n) {
   try { scenes[n] && scenes[n].enter && scenes[n].enter(); } catch (e) { console.warn(e); }
   state.armAt = performance.now() + 800;
   placeCam();
+  if (state.engine) { if (state.detector) state.engine.resume(); else state.engine.pause(); }
   setHandStatus('');
 }
 

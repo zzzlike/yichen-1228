@@ -31,10 +31,13 @@ export class HandEngine {
     this.ready = false;
     // 推理用的低分辨率画布（手机更快）
     this.sensorCanvas = document.createElement('canvas');
-    this.sensorCanvas.width = 320;
-    this.sensorCanvas.height = 240;
+    this.sensorCanvas.width = 256;
+    this.sensorCanvas.height = 192;
     this.sensorCtx = this.sensorCanvas.getContext('2d');
   }
+
+  pause() { this.paused = true; }
+  resume() { this.paused = false; }
 
   setVideo(video) {
     if (video && this.video !== video) this.video = video;
@@ -99,12 +102,13 @@ export class HandEngine {
       if (!this.running) return;
       requestAnimationFrame(tick);
       if (this.busy) return;
-      if (ts - this.last < 38) return;              // ~26fps，跟手更好
+      if (this.paused) return;
+      if (ts - this.last < 70) return;              // ~14fps，够用且省电
       const v = this.video;
       if (!v || v.readyState < 2 || !v.videoWidth) return;
 
       // 缩到 320 宽再推理：手机 CPU 压力小很多，帧率更稳
-      const cw = 320;
+      const cw = 256;
       const ch = Math.round((cw * v.videoHeight) / v.videoWidth) || 240;
       if (this.sensorCanvas.width !== cw || this.sensorCanvas.height !== ch) {
         this.sensorCanvas.width = cw;

@@ -1873,3 +1873,24 @@ h1.title {
   transform: scaleX(-1);
   background: #2a1a3e;
 }
+
+/* ============================================================
+   v12 · 手机性能（砍掉 GPU 重活）
+   ============================================================ */
+@media (max-width: 900px) {
+  .bg-aurora { animation: none !important; filter: blur(34px) saturate(1.05); opacity: .32; }
+  .bg-stars { animation: none !important; opacity: .45; }
+  .glitter-field { animation: none !important; opacity: .32; }
+  body::after { animation: none !important; opacity: .5; }
+  .cover__img { animation: none !important; }
+  .sticker, .badge-love, .sticker-girl, .balloon, .fx-layer i { animation: none !important; }
+  .marquee__track { animation-duration: 44s; }
+  .btn--hero { animation: none !important; }
+  .btn--hero::after { display: none; }
+  .win::before { display: none; }
+  .win { box-shadow: 4px 4px 0 rgba(42, 26, 62, .22), 0 0 0 1px #fff; }
+  .polaroid { box-shadow: 0 8px 18px rgba(42, 26, 62, .25); }
+  .env-photo { box-shadow: 0 6px 12px rgba(42, 26, 62, .35); }
+  .face-guide { animation: none !important; }
+  .cam-tag, .chip { backdrop-filter: none !important; }
+}
